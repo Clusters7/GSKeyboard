@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>বাংলা ও ইংরেজি অফলাইন কী-বোর্ড — GS TECH BD</title>
+  <style>
+    :root {
+      --bg-page: #0b1412;
+      --bg-surface: #111d1a;
+      --bg-editor: #142420;
+      --bg-kb: #062118;
+      --bg-kb-bar: #082a1f;
+      --bg-key: #133b2e;
+      --bg-key-hover: #1a4d3d;
+      --bg-key-active: #246b55;
+      --bg-key-fn: #0e2e24;
+      --bg-key-accent: #10b981;
+      --bg-key-accent-hover: #059669;
+      --bg-pill: #134031;
+      --bg-pill-hover: #1a5441;
+      --bg-menu: #ffffff;
+      --text-menu: #111827;
+      --text-menu-muted: #6b7280;
+      --menu-hover: #ecfdf5;
+      --menu-border: #e5e7eb;
+      --text-main: #ecfdf5;
+      --text-muted: #86b3a3;
+      --text-key: #f0fdf4;
+      --text-key-sub: #7ec8ae;
+      --border-subtle: rgba(52, 211, 153, 0.16);
+      --border-key: rgba(255, 255, 255, 0.07);
+      --shadow-key: 0 2px 0 rgba(0, 0, 0, 0.45);
+      --shadow-menu: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --grammar-bg: #1c2e28;
+      --grammar-border: #f59e0b;
+      --grammar-text: #fde68a;
+      --kb-height: 350px;
+      --key-font-size: 1.15rem;
+      --sub-font-size: 0.66rem;
+    }
+
+    [data-theme="light"] {
+      --bg-page: #f0f5f3;
+      --bg-surface: #ffffff;
+      --bg-editor: #f8fbfa;
+      --bg-kb: #dce8e3;
+      --bg-kb-bar: #cde0d8;
+      --bg-key: #ffffff;
+      --bg-key-hover: #f0fdf4;
+      --bg-key-active: #a7f3d0;
+      --bg-key-fn: #c5dad1;
+      --bg-key-accent: #059669;
+      --bg-key-accent-hover: #047857;
+      --bg-pill: #065f46;
+      --bg-pill-hover: #047857;
+      --bg-menu: #ffffff;
+      --text-menu: #111827;
+      --text-menu-muted: #6b7280;
+      --menu-hover: #ecfdf5;
+      --menu-border: #d1d5db;
+      --text-main: #0f241d;
+      --text-muted: #4b6b60;
+      --text-key: #0b221a;
+      --text-key-sub: #047857;
+      --border-subtle: rgba(6, 95, 70, 0.16);
+      --border-key: rgba(6, 95, 70, 0.12);
+      --shadow-key: 0 2px 0 rgba(6, 78, 59, 0.18);
+      --shadow-menu: 0 10px 28px rgba(0, 0, 0, 0.18);
+      --grammar-bg: #fffbeb;
+      --grammar-border: #d97706;
+      --grammar-text: #92400e;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: "Noto Sans Bengali", "Hind Siliguri", "Kalpurush", "SolaimanLipi", "Nirmala UI", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Top Header */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #059669, #064e3b);
+      color: #ecfdf5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.35);
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text-main);
+    }
+
+    .brand-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+      flex-wrap: wrap;
+    }
+
+    .privacy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #10b981;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-editor);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+    }
+
+    .btn-action:hover {
+      border-color: #10b981;
+    }
+
+    .btn-action:active {
+      transform: scale(0.97);
+    }
+
+    .btn-action.active-pill {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: #10b981;
+      color: #10b981;
+    }
+
+    /* Composer Area */
+    .composer-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 12px 14px 8px;
+      gap: 8px;
+      min-height: 150px;
+      position: relative;
+    }
+
+    .composer-box {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-editor);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.15s;
+    }
+
+    .composer-box:focus-within {
+      border-color: #10b981;
+    }
+
+    #editor {
+      width: 100%;
+      flex: 1;
+      min-height: 120px;
+      padding: 14px 16px;
+      border: none;
+      outline: none;
+      resize: none;
+      background: transparent;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 1.08rem;
+      line-height: 1.65;
+    }
+
+    #editor::placeholder {
+      color: var(--text-muted);
+      opacity: 0.75;
+    }
+
+    .composer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 14px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .inline-compose-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .inline-compose-pill.visible {
+      display: inline-flex;
+    }
+
+    .inline-raw {
+      opacity: 0.7;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+    }
+
+    /* Offline Grammar Bar */
+    .grammar-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--grammar-bg);
+      border: 1px solid var(--grammar-border);
+      color: var(--grammar-text);
+      font-size: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .grammar-bar.visible {
+      display: flex;
+    }
+
+    .grammar-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .grammar-fix-btn {
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: none;
+      background: #f59e0b;
+      color: #111827;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .grammar-fix-btn:hover {
+      background: #fbbf24;
+    }
+
+    /* Keyboard Container */
+    .keyboard-dock {
+      position: relative;
+      background: var(--bg-kb);
+      border-top: 1px solid var(--border-subtle);
+      padding: 6px 6px 10px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Keyboard Top Bar (Layout Dropdown + Suggestions + Settings Gear) */
+    .kb-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 4px 7px;
+      position: relative;
+    }
+
+    .layout-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: var(--bg-pill);
+      color: #ecfdf5;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+
+    .layout-trigger:hover {
+      background: var(--bg-pill-hover);
+    }
+
+    .suggestions-strip {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 2px;
+      min-height: 32px;
+    }
+
+    .suggestions-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .suggestions-strip.hidden {
+      visibility: hidden;
+    }
+
+    .suggestion-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-key);
+      color: var(--text-key);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.12s, transform 0.08s;
+      flex-shrink: 0;
+    }
+
+    .suggestion-chip:hover {
+      background: var(--bg-key-hover);
+      border-color: #10b981;
+    }
+
+    .suggestion-chip.primary-chip {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: #10b981;
+      font-weight: 700;
+    }
+
+    .gear-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-key);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+
+    .gear-btn:hover {
+      background: var(--bg-key);
+    }
+
+    /* Floating Popover Menus (Matching Screenshot White Menus) */
+    .popover-menu {
+      display: none;
+      position: absolute;
+      bottom: calc(100% + 4px);
+      background: var(--bg-menu);
+      color: var(--text-menu);
+      border: 1px solid var(--menu-border);
+      border-radius: 10px;
+      box-shadow: var(--shadow-menu);
+      min-width: 215px;
+      max-width: 270px;
+      z-index: 50;
+      padding: 6px 0;
+      overflow: hidden;
+    }
+
+    .popover-menu.open {
+      display: block;
+    }
+
+    #layoutMenu {
+      left: 6px;
+    }
+
+    #settingsMenu {
+      right: 6px;
+      min-width: 248px;
+    }
+
+    .menu-header {
+      padding: 10px 16px 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-menu-muted);
+      border-bottom: 1px solid var(--menu-border);
+    }
+
+    .menu-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      border: none;
+      background: transparent;
+      color: var(--text-menu);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+
+    .menu-item:hover {
+      background: var(--menu-hover);
+    }
+
+    .menu-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-check {
+      width: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #059669;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .menu-divider {
+      height: 1px;
+      background: var(--menu-border);
+      margin: 4px 0;
+    }
+
+    /* Keys Grid */
+    .kb-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      height: var(--kb-height);
+      transition: height 0.2s ease;
+    }
+
+    .kb-row {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: 5px;
+      flex: 1;
+      width: 100%;
+    }
+
+    .kb-row.number-row {
+      flex: 0.82;
+    }
+
+    .kb-row.number-row.hidden {
+      display: none;
+    }
+
+    .key-btn {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      border-radius: 8px;
+      border: 1px solid var(--border-key);
+      background: var(--bg-key);
+      color: var(--text-key);
+      box-shadow: var(--shadow-key);
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.08s, transform 0.06s;
+      touch-action: manipulation;
+    }
+
+    .key-btn:hover {
+      background: var(--bg-key-hover);
+    }
+
+    .key-btn:active,
+    .key-btn.pressed {
+      background: var(--bg-key-active);
+      transform: translateY(1px);
+    }
+
+    .key-main {
+      font-size: var(--key-font-size);
+      font-weight: 500;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .key-sub {
+      position: absolute;
+      top: 4px;
+      right: 6px;
+      font-size: var(--sub-font-size);
+      color: var(--text-key-sub);
+      line-height: 1;
+      pointer-events: none;
+      font-weight: 500;
+    }
+
+    .key-phys {
+      position: absolute;
+      bottom: 3px;
+      left: 5px;
+      font-size: 0.56rem;
+      color: var(--text-muted);
+      opacity: 0.65;
+      line-height: 1;
+      pointer-events: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .key-btn.fn-key {
+      background: var(--bg-key-fn);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .key-btn.shift-active {
+      background: #059669;
+      color: #ffffff;
+      border-color: #34d399;
+    }
+
+    .key-btn.accent-key {
+      background: var(--bg-key-accent);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .key-btn.accent-key:hover {
+      background: var(--bg-key-accent-hover);
+    }
+
+    .key-btn.wide-15 {
+      flex: 1.45;
+    }
+
+    .key-btn.space-key {
+      flex: 4.5;
+      font-size: 0.85rem;
+      color: var(--text-key-sub);
+      font-weight: 600;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #065f46;
+      color: #ecfdf5;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .top-header {
+        padding: 8px 10px;
+      }
+      .brand-text h1 {
+        font-size: 0.88rem;
+      }
+      .composer-wrap {
+        padding: 8px 10px 6px;
+      }
+      .keyboard-dock {
+        padding: 4px 3px 8px;
+      }
+      .kb-row {
+        gap: 3px;
+      }
+      .kb-rows {
+        gap: 4px;
+      }
+      .key-main {
+        font-size: 1.05rem;
+      }
+      .key-sub {
+        top: 2px;
+        right: 3px;
+        font-size: 0.58rem;
+      }
+      .key-phys {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="top-header">
+      <div class="brand-group">
+        <div class="brand-icon" aria-hidden="true">ক</div>
+        <div class="brand-text">
+          <h1>বাংলা ও ইংরেজি অফলাইন কী-বোর্ড</h1>
+          <div class="brand-meta">
+            <span class="privacy-badge">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              ১০০% অফলাইন • জিরো সার্ভার • জিরো হিস্ট্রি
+            </span>
+            <span class="privacy-badge" style="color:var(--text-muted);background:transparent;border-color:var(--border-subtle);">
+              Developed and Powered by GS TECH BD
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="physKbToggle" class="btn-action active-pill" title="ডেস্কটপ ফিজিক্যাল কী-বোর্ড ম্যাপিং">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>
+          <span id="physKbLabel">ডেস্কটপ কী: চালু</span>
+        </button>
+        <button type="button" id="copyBtn" class="btn-action">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          কপি
+        </button>
+        <button type="button" id="downloadBtn" class="btn-action">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          .txt
+        </button>
+        <button type="button" id="clearBtn" class="btn-action">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+          মুছুন
+        </button>
+      </div>
+    </header>
+
+    <!-- Composer Area -->
+    <main class="composer-wrap">
+      <div class="composer-box">
+        <textarea
+          id="editor"
+          inputmode="none"
+          spellcheck="false"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          placeholder="এখানে লিখুন... (মোবাইলে নিচের কী-বোর্ড ট্যাপ করুন অথবা ডেস্কটপে সরাসরি কী-বোর্ড দিয়ে টাইপ করুন)"
+        ></textarea>
+        <div class="composer-footer">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span id="statsText">শব্দ: ০ • অক্ষর: ০</span>
+            <span id="inlineComposePill" class="inline-compose-pill">
+              <span class="inline-raw" id="inlineRawText"></span>
+              <span>→</span>
+              <span id="inlinePreviewText"></span>
+            </span>
+          </div>
+          <span id="modeHint">লেআউট: জাতীয়</span>
+        </div>
+      </div>
+
+      <!-- Offline English Grammar Bar -->
+      <div id="grammarBar" class="grammar-bar" role="status" aria-live="polite">
+        <div class="grammar-info">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <span id="grammarMsg">Offline Grammar:</span>
+        </div>
+        <button type="button" id="grammarFixBtn" class="grammar-fix-btn">সংশোধন করুন</button>
+      </div>
+    </main>
+
+    <!-- Virtual Keyboard Dock -->
+    <section class="keyboard-dock" aria-label="অন-স্ক্রিন কী-বোর্ড">
+      <!-- Layout Dropdown Menu -->
+      <div id="layoutMenu" class="popover-menu" role="menu">
+        <button type="button" class="menu-item" data-layout="jatiya">
+          <span class="menu-item-left"><span class="menu-check" data-layout-check="jatiya">✓</span>জাতীয়</span>
+        </button>
+        <button type="button" class="menu-item" data-layout="classic99">
+          <span class="menu-item-left"><span class="menu-check" data-layout-check="classic99"></span>Classic 99</span>
+        </button>
+        <button type="button" class="menu-item" data-layout="bijoyModern">
+          <span class="menu-item-left"><span class="menu-check" data-layout-check="bijoyModern"></span>Bijoy Modern</span>
+        </button>
+        <button type="button" class="menu-item" data-layout="unibijoy">
+          <span class="menu-item-left"><span class="menu-check" data-layout-check="unibijoy"></span>UniBijoy</span>
+        </button>
+        <button type="button" class="menu-item" data-layout="avro">
+          <span class="menu-item-left"><span class="menu-check" data-layout-check="avro"></span>Avro Phonetic</span>
+        </button>
+        <button type="button" class="menu-item" data-layout="english">
+          <span class="menu-item-left"><span class="menu-check" data-layout-check="english"></span>English</span>
+        </button>
+      </div>
+
+      <!-- Settings Dropdown Menu -->
+      <div id="settingsMenu" class="popover-menu" role="menu">
+        <div class="menu-header">Version 1.0 • Beta<div style="font-size:0.72rem;font-weight:600;margin-top:2px;color:#059669;">Developed and Powered by GS TECH BD</div></div>
+        <button type="button" class="menu-item" data-setting="numberRow">
+          <span class="menu-item-left"><span class="menu-check" data-setting-check="numberRow">✓</span>Number row</span>
+        </button>
+        <button type="button" class="menu-item" data-setting="suggestions">
+          <span class="menu-item-left"><span class="menu-check" data-setting-check="suggestions">✓</span>Offline writing suggestions</span>
+        </button>
+        <button type="button" class="menu-item" data-setting="grammar">
+          <span class="menu-item-left"><span class="menu-check" data-setting-check="grammar">✓</span>AI grammar (offline)</span>
+        </button>
+        <button type="button" class="menu-item" data-setting="phoneticDict">
+          <span class="menu-item-left"><span class="menu-check" data-setting-check="phoneticDict">✓</span>Phonetic dictionary</span>
+        </button>
+        <button type="button" class="menu-item" data-setting="inlineComposing">
+          <span class="menu-item-left"><span class="menu-check" data-setting-check="inlineComposing">✓</span>Inline composing</span>
+        </button>
+        <div class="menu-divider"></div>
+        <button type="button" class="menu-item" id="themeToggleItem">
+          <span class="menu-item-left"><span class="menu-check">◐</span>Switch light / dark</span>
+        </button>
+        <button type="button" class="menu-item" data-height="330">
+          <span class="menu-item-left"><span class="menu-check" data-height-check="330"></span>Height: 330 dp</span>
+        </button>
+        <button type="button" class="menu-item" data-height="370">
+          <span class="menu-item-left"><span class="menu-check" data-height-check="370">✓</span>Height: 370 dp</span>
+        </button>
+      </div>
+
+      <!-- Keyboard Top Toolbar -->
+      <div class="kb-toolbar">
+        <button type="button" id="layoutTrigger" class="layout-trigger" aria-haspopup="true" aria-expanded="false">
+          <span id="layoutTriggerLabel">জাতীয়</span>
+          <span style="font-size:0.7rem;">▾</span>
+        </button>
+
+        <div id="suggestionsStrip" class="suggestions-strip" aria-label="শব্দ সাজেশন"></div>
+
+        <button type="button" id="settingsTrigger" class="gear-btn" aria-label="সেটিংস" aria-haspopup="true" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Dynamic Keyboard Rows -->
+      <div id="kbRows" class="kb-rows"></div>
+      <div style="text-align:center;font-size:0.7rem;color:var(--text-muted);padding-top:6px;letter-spacing:0.2px;">
+        Developed and Powered by <strong style="color:#10b981;">GS TECH BD</strong>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // 1. STATE (100% In-Memory — Zero History, Zero Storage, Zero Server)
+      // ============================================================
+      const state = {
+        layout: 'jatiya', // jatiya | classic99 | bijoyModern | unibijoy | avro | english
+        shift: false,
+        symbolLayer: false,
+        theme: 'dark',
+        height: 370,
+        physicalKeyboardEnabled: true,
+        settings: {
+          numberRow: true,
+          suggestions: true,
+          grammar: true,
+          phoneticDict: true,
+          inlineComposing: true
+        },
+        avroBuffer: '',
+        activeGrammarFix: null
+      };
+
+      const LAYOUT_NAMES = {
+        jatiya: 'জাতীয়',
+        classic99: 'Classic 99',
+        bijoyModern: 'Bijoy Modern',
+        unibijoy: 'UniBijoy',
+        avro: 'Avro Phonetic',
+        english: 'English'
+      };
+
+      const LAYOUT_ORDER = ['jatiya', 'classic99', 'bijoyModern', 'unibijoy', 'avro', 'english'];
+
+      // ============================================================
+      // 2. KEYBOARD LAYOUT DEFINITIONS (Exact Jatiya + Bijoy + Avro + English)
+      // Each key: [normal, shift, physicalCodeKey]
+      // ============================================================
+      const BN_NUMBERS = [
+        ['১', '!', '1'], ['২', '@', '2'], ['৩', '#', '3'], ['৪', '$', '4'], ['৫', '%', '5'],
+        ['৬', '^', '6'], ['৭', '&', '7'], ['৮', '*', '8'], ['৯', '(', '9'], ['০', ')', '0']
+      ];
+      const EN_NUMBERS = [
+        ['1', '!', '1'], ['2', '@', '2'], ['3', '#', '3'], ['4', '$', '4'], ['5', '%', '5'],
+        ['6', '^', '6'], ['7', '&', '7'], ['8', '*', '8'], ['9', '(', '9'], ['0', ')', '0']
+      ];
+
+      const LAYOUTS = {
+        // জাতীয় (Exact match to Bangladesh National Layout & attached screenshot)
+        jatiya: {
+          lang: 'bn',
+          numbers: BN_NUMBERS,
+          rows: [
+            [
+              ['ঙ', 'ং', 'q'], ['য', 'য়', 'w'], ['ড', 'ঢ', 'e'], ['প', 'ফ', 'r'], ['ট', 'ঠ', 't'],
+              ['চ', 'ছ', 'y'], ['জ', 'ঝ', 'u'], ['হ', 'ঞ', 'i'], ['গ', 'ঘ', 'o'], ['ড়', 'ঢ়', 'p']
+            ],
+            [
+              ['ৃ', 'ঐ', 'a'], ['ু', 'ঊ', 's'], ['ি', 'ঈ', 'd'], ['ব', 'ভ', 'f'], ['্', 'ৎ', 'g'],
+              ['া', 'আ', 'h'], ['ক', 'খ', 'j'], ['ত', 'থ', 'k'], ['দ', 'ধ', 'l']
+            ],
+            [
+              ['ঁ', 'ঃ', 'z'], ['ো', 'ও', 'x'], ['ে', 'এ', 'c'], ['র', 'ল', 'v'],
+              ['ন', 'ণ', 'b'], ['স', 'ষ', 'n'], ['ম', 'শ', 'm']
+            ]
+          ]
+        },
+
+        // Classic 99 (Bijoy Classic key mapping)
+        classic99: {
+          lang: 'bn',
+          numbers: BN_NUMBERS,
+          rows: [
+            [
+              ['ঙ', 'ং', 'q'], ['য', 'য়', 'w'], ['ড', 'ঢ', 'e'], ['প', 'ফ', 'r'], ['ট', 'ঠ', 't'],
+              ['চ', 'ছ', 'y'], ['জ', 'ঝ', 'u'], ['হ', 'ঞ', 'i'], ['গ', 'ঘ', 'o'], ['ড়', 'ঢ়', 'p']
+            ],
+            [
+              ['ৃ', 'অ', 'a'], ['ু', 'ঊ', 's'], ['ি', 'ী', 'd'], ['া', 'অ', 'f'], ['্', '।', 'g'],
+              ['ব', 'ভ', 'h'], ['ক', 'খ', 'j'], ['ত', 'থ', 'k'], ['দ', 'ধ', 'l']
+            ],
+            [
+              ['্র', '্য', 'z'], ['ও', 'ৗ', 'x'], ['ে', 'ৈ', 'c'], ['র', 'ল', 'v'],
+              ['ন', 'ণ', 'b'], ['স', 'ষ', 'n'], ['ম', 'শ', 'm']
+            ]
+          ]
+        },
+
+        // Bijoy Modern (Unicode Bijoy)
+        bijoyModern: {
+          lang: 'bn',
+          numbers: BN_NUMBERS,
+          rows: [
+            [
+              ['ঙ', 'ং', 'q'], ['য', 'য়', 'w'], ['ড', 'ঢ', 'e'], ['প', 'ফ', 'r'], ['ট', 'ঠ', 't'],
+              ['চ', 'ছ', 'y'], ['জ', 'ঝ', 'u'], ['হ', 'ঞ', 'i'], ['গ', 'ঘ', 'o'], ['ড়', 'ঢ়', 'p']
+            ],
+            [
+              ['ৃ', 'র্', 'a'], ['ু', 'ূ', 's'], ['ি', 'ী', 'd'], ['া', 'অ', 'f'], ['্', '।', 'g'],
+              ['ব', 'ভ', 'h'], ['ক', 'খ', 'j'], ['ত', 'থ', 'k'], ['দ', 'ধ', 'l']
+            ],
+            [
+              ['্র', '্য', 'z'], ['ো', 'ৌ', 'x'], ['ে', 'ৈ', 'c'], ['র', 'ল', 'v'],
+              ['ন', 'ণ', 'b'], ['স', 'ষ', 'n'], ['ম', 'শ', 'm']
+            ]
+          ]
+        },
+
+        // UniBijoy
+        unibijoy: {
+          lang: 'bn',
+          numbers: BN_NUMBERS,
+          rows: [
+            [
+              ['ঙ', 'ং', 'q'], ['য', 'য়', 'w'], ['ড', 'ঢ', 'e'], ['প', 'ফ', 'r'], ['ট', 'ঠ', 't'],
+              ['চ', 'ছ', 'y'], ['জ', 'ঝ', 'u'], ['হ', 'ঞ', 'i'], ['গ', 'ঘ', 'o'], ['ড়', 'ঢ়', 'p']
+            ],
+            [
+              ['ৃ', 'র্', 'a'], ['ু', 'ূ', 's'], ['ি', 'ী', 'd'], ['া', 'অ', 'f'], ['্', '।', 'g'],
+              ['ব', 'ভ', 'h'], ['ক', 'খ', 'j'], ['ত', 'থ', 'k'], ['দ', 'ধ', 'l']
+            ],
+            [
+              ['্র', '্য', 'z'], ['ও', 'ৗ', 'x'], ['ে', 'ৈ', 'c'], ['র', 'ল', 'v'],
+              ['ন', 'ণ', 'b'], ['স', 'ষ', 'n'], ['ম', 'শ', 'm']
+            ]
+          ]
+        },
+
+        // Avro Phonetic (QWERTY keys + live Bengali phonetic engine)
+        avro: {
+          lang: 'bn',
+          phonetic: true,
+          numbers: BN_NUMBERS,
+          rows: [
+            [
+              ['q', 'Q', 'q'], ['w', 'W', 'w'], ['e', 'E', 'e'], ['r', 'R', 'r'], ['t', 'T', 't'],
+              ['y', 'Y', 'y'], ['u', 'U', 'u'], ['i', 'I', 'i'], ['o', 'O', 'o'], ['p', 'P', 'p']
+            ],
+            [
+              ['a', 'A', 'a'], ['s', 'S', 's'], ['d', 'D', 'd'], ['f', 'F', 'f'], ['g', 'G', 'g'],
+              ['h', 'H', 'h'], ['j', 'J', 'j'], ['k', 'K', 'k'], ['l', 'L', 'l']
+            ],
+            [
+              ['z', 'Z', 'z'], ['x', 'X', 'x'], ['c', 'C', 'c'], ['v', 'V', 'v'],
+              ['b', 'B', 'b'], ['n', 'N', 'n'], ['m', 'M', 'm']
+            ]
+          ]
+        },
+
+        // English QWERTY
+        english: {
+          lang: 'en',
+          numbers: EN_NUMBERS,
+          rows: [
+            [
+              ['q', 'Q', 'q'], ['w', 'W', 'w'], ['e', 'E', 'e'], ['r', 'R', 'r'], ['t', 'T', 't'],
+              ['y', 'Y', 'y'], ['u', 'U', 'u'], ['i', 'I', 'i'], ['o', 'O', 'o'], ['p', 'P', 'p']
+            ],
+            [
+              ['a', 'A', 'a'], ['s', 'S', 's'], ['d', 'D', 'd'], ['f', 'F', 'f'], ['g', 'G', 'g'],
+              ['h', 'H', 'h'], ['j', 'J', 'j'], ['k', 'K', 'k'], ['l', 'L', 'l']
+            ],
+            [
+              ['z', 'Z', 'z'], ['x', 'X', 'x'], ['c', 'C', 'c'], ['v', 'V', 'v'],
+              ['b', 'B', 'b'], ['n', 'N', 'n'], ['m', 'M', 'm']
+            ]
+          ]
+        }
+      };
+
+      // Extra Symbols & Full Vowels Layer (?১২৩ / ?123)
+      const SYMBOL_LAYERS = {
+        bn: [
+          [
+            ['অ', 'আ', ''], ['ই', 'ঈ', ''], ['উ', 'ঊ', ''], ['ঋ', 'এ', ''], ['ঐ', 'ও', ''],
+            ['ঔ', 'ৗ', ''], ['ী', 'ূ', ''], ['ৈ', 'ৌ', ''], ['্য', '্র', ''], ['৳', '।', '']
+          ],
+          [
+            ['!', '~', ''], ['@', '`', ''], ['#', '|', ''], ['$', '€', ''], ['%', '^', ''],
+            ['&', '*', ''], ['(', '[', ''], [')', ']', ''], ['-', '_', '']
+          ],
+          [
+            [',', '<', ''], ['.', '>', ''], ['?', '/', ''], [':', ';', ''],
+            ['"', "'", ''], ['+', '=', ''], ['।', '—', '']
+          ]
+        ],
+        en: [
+          [
+            ['!', '~', ''], ['@', '`', ''], ['#', '|', ''], ['$', '৳', ''], ['%', '^', ''],
+            ['&', '*', ''], ['(', '[', ''], [')', ']', ''], ['-', '_', ''], ['+', '=', '']
+          ],
+          [
+            ['/', '\\', ''], [':', ';', ''], ['"', "'", ''], [',', '<', ''], ['.', '>', ''],
+            ['?', '¿', ''], ['{', '«', ''], ['}', '»', ''], ['…', '—', '']
+          ],
+          [
+            ['©', '®', ''], ['™', '°', ''], ['•', '·', ''], ['€', '£', ''],
+            ['¥', '₹', ''], ['±', '×', ''], ['÷', '≈', '']
+          ]
+        ]
+      };
+
+      // ============================================================
+      // 3. OFFLINE AVRO PHONETIC ENGINE (Rule-based + Dictionary)
+      // ============================================================
+      const PHONETIC_DICT = {
+        ami: ['আমি', 'আমী'],
+        amra: ['আমরা'],
+        amar: ['আমার'],
+        amader: ['আমাদের'],
+        tumi: ['তুমি'],
+        tomar: ['তোমার'],
+        tomake: ['তোমাকে'],
+        tomra: ['তোমরা'],
+        apni: ['আপনি'],
+        apnar: ['আপনার'],
+        apnake: ['আপনাকে'],
+        apnara: ['আপনারা'],
+        bangla: ['বাংলা'],
+        banglay: ['বাংলায়', 'বাংলায়'],
+        bangladesh: ['বাংলাদেশ'],
+        bangladeshi: ['বাংলাদেশি', 'বাংলাদেশী'],
+        bhalo: ['ভালো', 'ভাল'],
+        valo: ['ভালো', 'ভাল'],
+        bhalobasha: ['ভালোবাসা'],
+        valobasha: ['ভালোবাসা'],
+        kemon: ['কেমন'],
+        acho: ['আছো', 'আছ'],
+        accho: ['আছো'],
+        achen: ['আছেন'],
+        achi: ['আছি'],
+        dhonnobad: ['ধন্যবাদ'],
+        dhonyobad: ['ধন্যবাদ'],
+        shuvo: ['শুভ'],
+        suvo: ['শুভ'],
+        sokal: ['সকাল'],
+        shokal: ['সকাল'],
+        rat: ['রাত'],
+        ratri: ['রাত্রি'],
+        dupur: ['দুপুর'],
+        bikal: ['বিকাল', 'বিকেল'],
+        shondha: ['সন্ধ্যা'],
+        aj: ['আজ'],
+        ajke: ['আজকে'],
+        kal: ['কাল'],
+        kalke: ['কালকে'],
+        ekhon: ['এখন'],
+        tokhon: ['তখন'],
+        kokhon: ['কখন'],
+        kothay: ['কোথায়', 'কোথায়'],
+        keno: ['কেন'],
+        ki: ['কি', 'কী'],
+        kibhabe: ['কিভাবে', 'কীভাবে'],
+        kivabe: ['কিভাবে', 'কীভাবে'],
+        manush: ['মানুষ'],
+        desh: ['দেশ'],
+        bhasha: ['ভাষা'],
+        vasa: ['ভাষা'],
+        gaan: ['গান'],
+        gan: ['গান'],
+        kotha: ['কথা'],
+        shomoy: ['সময়', 'সময়'],
+        somoy: ['সময়', 'সময়'],
+        kaj: ['কাজ'],
+        bari: ['বাড়ি', 'বাড়ি'],
+        ghor: ['ঘর'],
+        dhaka: ['ঢাকা'],
+        chattogram: ['চট্টগ্রাম'],
+        sylhet: ['সিলেট'],
+        rajshahi: ['রাজশাহী'],
+        khulna: ['খুলনা'],
+        rangpur: ['রংপুর'],
+        dinajpur: ['দিনাজপুর'],
+        barishal: ['বরিশাল'],
+        school: ['স্কুল'],
+        college: ['কলেজ'],
+        university: ['বিশ্ববিদ্যালয়', 'ইউনিভার্সিটি'],
+        mobile: ['মোবাইল'],
+        desktop: ['ডেস্কটপ'],
+        keyboard: ['কী-বোর্ড', 'কিবোর্ড'],
+        offline: ['অফলাইন'],
+        online: ['অনলাইন'],
+        internet: ['ইন্টারনেট'],
+        shobdo: ['শব্দ'],
+        banan: ['বানান'],
+        lekha: ['লেখা'],
+        likhchi: ['লিখছি'],
+        sundor: ['সুন্দর'],
+        shundor: ['সুন্দর'],
+        onek: ['অনেক'],
+        khub: ['খুব'],
+        ekti: ['একটি'],
+        akta: ['একটা'],
+        ekta: ['একটা'],
+        hobe: ['হবে'],
+        hoy: ['হয়', 'হয়'],
+        hoyeche: ['হয়েছে', 'হয়েছে'],
+        korbo: ['করবো', 'করব'],
+        korte: ['করতে'],
+        korchi: ['করছি'],
+        kore: ['করে'],
+        jabo: ['যাবো', 'যাব'],
+        jacchi: ['যাচ্ছি'],
+        asbo: ['আসবো', 'আসব'],
+        dekho: ['দেখো', 'দেখ'],
+        dekha: ['দেখা'],
+        shobai: ['সবাই'],
+        sobai: ['সবাই'],
+        bhai: ['ভাই'],
+        vai: ['ভাই'],
+        apu: ['আপু'],
+        bondhu: ['বন্ধু'],
+        ma: ['মা'],
+        baba: ['বাবা'],
+        pani: ['পানি'],
+        bhat: ['ভাত'],
+        cha: ['চা'],
+        khabar: ['খাবার'],
+        taka: ['টাকা'],
+        proshno: ['প্রশ্ন'],
+        uttor: ['উত্তর'],
+        shikkha: ['শিক্ষা'],
+        chhatro: ['ছাত্র'],
+        shikkhok: ['শিক্ষক'],
+        boi: ['বই'],
+        kolom: ['কলম'],
+        chobi: ['ছবি'],
+        notun: ['নতুন'],
+        puraton: ['পুরাতন'],
+        boro: ['বড়', 'বড়'],
+        choto: ['ছোট'],
+        shotti: ['সত্যি'],
+        mitthe: ['মিথ্যে', 'মিথ্যা'],
+        na: ['না'],
+        ha: ['হ্যাঁ', 'হা'],
+        hya: ['হ্যাঁ'],
+        ji: ['জি', 'জী'],
+        thik: ['ঠিক'],
+        ache: ['আছে'],
+        nei: ['নেই'],
+        kintu: ['কিন্তু'],
+        ebong: ['এবং'],
+        ar: ['আর'],
+        ba: ['বা'],
+        athoba: ['অথবা'],
+        jodi: ['যদি'],
+        tahole: ['তাহলে'],
+        karon: ['কারণ'],
+        jonno: ['জন্য'],
+        sathe: ['সাথে'],
+        shathe: ['সাথে'],
+        theke: ['থেকে'],
+        porjonto: ['পর্যন্ত'],
+        prothom: ['প্রথম'],
+        shesh: ['শেষ'],
+        shes: ['শেষ']
+      };
+
+      const AVRO_CONSONANTS = [
+        ['ksh', 'ক্ষ'], ['kh', 'খ'], ['gh', 'ঘ'], ['Ng', 'ঙ'], ['ng', 'ং'],
+        ['ch', 'ছ'], ['jh', 'ঝ'], ['NG', 'ঞ'], ['Th', 'ঠ'], ['Dh', 'ঢ'],
+        ['th', 'থ'], ['dh', 'ধ'], ['ph', 'ফ'], ['bh', 'ভ'], ['sh', 'শ'],
+        ['Sh', 'ষ'], ['Rh', 'ঢ়'], ['rr', 'র'], ['k', 'ক'], ['g', 'গ'],
+        ['c', 'চ'], ['j', 'জ'], ['T', 'ট'], ['D', 'ড'], ['N', 'ণ'],
+        ['t', 'ত'], ['d', 'দ'], ['n', 'ন'], ['p', 'প'], ['f', 'ফ'],
+        ['b', 'ব'], ['v', 'ভ'], ['m', 'ম'], ['z', 'য'], ['r', 'র'],
+        ['l', 'ল'], ['S', 'শ'], ['s', 'স'], ['h', 'হ'], ['R', 'ড়'],
+        ['y', 'য়'], ['Y', 'য়'], ['w', 'ও'], ['q', 'ক'], ['x', 'ক্স']
+      ];
+
+      const AVRO_VOWELS = [
+        ['oi', 'ঐ', 'ৈ'], ['ou', 'ঔ', 'ৌ'], ['OU', 'ঔ', 'ৌ'], ['OI', 'ঐ', 'ৈ'],
+        ['aa', 'আ', 'া'], ['ee', 'ঈ', 'ী'], ['ii', 'ঈ', 'ী'], ['oo', 'ঊ', 'ূ'], ['uu', 'ঊ', 'ূ'],
+        ['rri', 'ঋ', 'ৃ'], ['a', 'আ', 'া'], ['i', 'ই', 'ি'], ['I', 'ঈ', 'ী'],
+        ['u', 'উ', 'ু'], ['U', 'ঊ', 'ূ'], ['e', 'এ', 'ে'], ['E', 'এ', 'ে'],
+        ['O', 'ও', 'ো'], ['o', 'অ', '']
+      ];
+
+      function avroTransliterate(raw) {
+        if (!raw) return '';
+        const lower = raw.toLowerCase();
+        if (state.settings.phoneticDict && PHONETIC_DICT[lower]) {
+          return PHONETIC_DICT[lower][0];
+        }
+        let out = '';
+        let i = 0;
+        let prevWasConsonant = false;
+        while (i < raw.length) {
+          // Special 'o' after consonant -> inherent vowel or 'ো' at end
+          if (raw[i] === 'o' && prevWasConsonant) {
+            if (i + 1 < raw.length && (raw[i + 1] === 'i' || raw[i + 1] === 'u' || raw[i + 1] === 'o')) {
+              // handled by vowel loop
+            } else {
+              // check if end of word
+              if (i === raw.length - 1) out += 'ো';
+              prevWasConsonant = false;
+              i++;
+              continue;
+            }
+          }
+
+          // Try multi-char & single-char vowels
+          let matched = false;
+          for (let v = 0; v < AVRO_VOWELS.length; v++) {
+            const [pat, indep, kar] = AVRO_VOWELS[v];
+            if (raw.startsWith(pat, i)) {
+              out += prevWasConsonant ? kar : indep;
+              prevWasConsonant = false;
+              i += pat.length;
+              matched = true;
+              break;
+            }
+          }
+          if (matched) continue;
+
+          // Try consonants
+          for (let c = 0; c < AVRO_CONSONANTS.length; c++) {
+            const [pat, ch] = AVRO_CONSONANTS[c];
+            if (raw.startsWith(pat, i)) {
+              if (prevWasConsonant && ch !== 'ং') {
+                // Create conjunct (hasanta) for common consonant clusters
+                out += '্' + ch;
+              } else {
+                out += ch;
+              }
+              prevWasConsonant = (ch !== 'ং');
+              i += pat.length;
+              matched = true;
+              break;
+            }
+          }
+          if (matched) continue;
+
+          // Special punctuation / digits
+          if (raw[i] === '.') {
+            out += '।';
+          } else if (raw[i] >= '0' && raw[i] <= '9') {
+            out += '০১২৩৪৫৬৭৮৯'[Number(raw[i])];
+          } else {
+            out += raw[i];
+          }
+          prevWasConsonant = false;
+          i++;
+        }
+        return out;
+      }
+
+      // ============================================================
+      // 4. OFFLINE FREQUENCY DICTIONARIES & CONTEXTUAL BIGRAMS
+      // ============================================================
+      const BN_WORDS = [
+        'আমি', 'আমরা', 'আমার', 'আমাদের', 'তুমি', 'তোমার', 'তোমাকে', 'আপনি', 'আপনার', 'আপনাকে',
+        'বাংলা', 'বাংলাদেশ', 'বাংলায়', 'বাংলাদেশি', 'ভালো', 'ভালোবাসা', 'কেমন', 'আছেন', 'আছো', 'আছি',
+        'আছে', 'নেই', 'ধন্যবাদ', 'শুভ', 'সকাল', 'দুপুর', 'বিকাল', 'সন্ধ্যা', 'রাত', 'আজ', 'আজকে',
+        'কাল', 'এখন', 'তখন', 'কখন', 'কোথায়', 'কেন', 'কি', 'কী', 'কিভাবে', 'মানুষ', 'দেশ', 'ভাষা',
+        'গান', 'কথা', 'সময়', 'কাজ', 'বাড়ি', 'ঘর', 'ঢাকা', 'চট্টগ্রাম', 'সিলেট', 'রাজশাহী', 'খুলনা',
+        'রংপুর', 'দিনাজপুর', 'বরিশাল', 'স্কুল', 'কলেজ', 'বিশ্ববিদ্যালয়', 'মোবাইল', 'ডেস্কটপ',
+        'কী-বোর্ড', 'অফলাইন', 'অনলাইন', 'ইন্টারনেট', 'শব্দ', 'বানান', 'সাজেশন', 'লেখা', 'লিখছি',
+        'সুন্দর', 'অনেক', 'খুব', 'একটি', 'একটা', 'হবে', 'হয়', 'হয়েছে', 'করবো', 'করতে', 'করছি',
+        'করে', 'যাবো', 'যাচ্ছি', 'আসবো', 'দেখো', 'দেখা', 'সবাই', 'ভাই', 'আপু', 'বন্ধু', 'মা', 'বাবা',
+        'পানি', 'ভাত', 'চা', 'খাবার', 'টাকা', 'প্রশ্ন', 'উত্তর', 'শিক্ষা', 'ছাত্র', 'শিক্ষক', 'বই',
+        'কলম', 'ছবি', 'নতুন', 'পুরাতন', 'বড়', 'ছোট', 'সত্যি', 'না', 'হ্যাঁ', 'ঠিক', 'কিন্তু',
+        'এবং', 'আর', 'বা', 'অথবা', 'যদি', 'তাহলে', 'কারণ', 'জন্য', 'সাথে', 'থেকে', 'পর্যন্ত',
+        'প্রথম', 'শেষ', 'সবকিছু', 'নিরাপদ', 'দ্রুত', 'সহজ', 'ব্যবহার', 'করুন', 'দিন', 'বছর',
+        'মাস', 'সপ্তাহ', 'খবর', 'তথ্য', 'সেবা', 'সরকারি', 'জাতীয়', 'আন্তর্জাতিক', 'প্রযুক্তি',
+        'কম্পিউটার', 'সফটওয়্যার', 'অ্যাপ', 'ফোন', 'মেসেজ', 'ইমেইল', 'পোস্ট', 'শেয়ার', 'মন্তব্য'
+      ];
+
+      const BN_BIGRAMS = {
+        'আমি': ['ভালো', 'বাংলায়', 'এখন', 'আজ', 'আপনার', 'তোমাকে'],
+        'আমরা': ['সবাই', 'বাংলাদেশি', 'একসাথে', 'এখন'],
+        'আমার': ['দেশ', 'নাম', 'বাড়ি', 'ফোন', 'মনে'],
+        'আপনি': ['কেমন', 'কোথায়', 'কি', 'এখন'],
+        'তুমি': ['কেমন', 'কোথায়', 'কি', 'আমার'],
+        'কেমন': ['আছেন', 'আছো', 'লাগছে', 'হয়েছে'],
+        'ভালো': ['আছি', 'লাগছে', 'কাজ', 'থাকবেন', 'মানুষ'],
+        'বাংলাদেশ': ['আমার', 'একটি', 'জাতীয়', 'সরকার'],
+        'বাংলা': ['ভাষা', 'কী-বোর্ড', 'লেখা', 'গান', 'শব্দ'],
+        'শুভ': ['সকাল', 'রাত্রি', 'জন্মদিন', 'সন্ধ্যা', 'দুপুর'],
+        'ধন্যবাদ': ['আপনাকে', 'ভাই', 'সবাইকে', 'বন্ধু'],
+        'এখন': ['আমি', 'সময়', 'কাজ', 'অফলাইন'],
+        'অফলাইন': ['কী-বোর্ড', 'সাজেশন', 'কাজ', 'ব্যবহার'],
+        'সবাই': ['কেমন', 'ভালো', 'মিলে', 'একসাথে']
+      };
+
+      const EN_WORDS = [
+        'the', 'be', 'to', 'of', 'and', 'a', 'in', 'that', 'have', 'I', 'it', 'for', 'not', 'on',
+        'with', 'he', 'as', 'you', 'do', 'at', 'this', 'but', 'his', 'by', 'from', 'they', 'we',
+        'say', 'her', 'she', 'or', 'an', 'will', 'my', 'one', 'all', 'would', 'there', 'their',
+        'what', 'so', 'up', 'out', 'if', 'about', 'who', 'get', 'which', 'go', 'me', 'when',
+        'make', 'can', 'like', 'time', 'no', 'just', 'him', 'know', 'take', 'people', 'into',
+        'year', 'your', 'good', 'some', 'could', 'them', 'see', 'other', 'than', 'then', 'now',
+        'look', 'only', 'come', 'its', 'over', 'think', 'also', 'back', 'after', 'use', 'two',
+        'how', 'our', 'work', 'first', 'well', 'way', 'even', 'new', 'want', 'because', 'any',
+        'these', 'give', 'day', 'most', 'us', 'hello', 'thank', 'thanks', 'please', 'sorry',
+        'keyboard', 'offline', 'privacy', 'secure', 'mobile', 'desktop', 'grammar', 'writing',
+        'suggestion', 'fast', 'clean', 'beautiful', 'Bangladesh', 'Bengali', 'English', 'language',
+        'typing', 'message', 'today', 'tomorrow', 'friend', 'great', 'awesome', 'working', 'ready'
+      ];
+
+      const EN_BIGRAMS = {
+        i: ['am', 'have', 'want', 'think', 'will', 'like'],
+        how: ['are', 'do', 'to', 'much', 'is'],
+        thank: ['you', 'you so much'],
+        good: ['morning', 'night', 'afternoon', 'evening', 'job'],
+        this: ['is', 'keyboard', 'works', 'looks'],
+        it: ['is', 'works', 'was', 'will'],
+        we: ['are', 'have', 'can', 'will'],
+        you: ['are', 'can', 'have', 'want'],
+        offline: ['keyboard', 'grammar', 'mode', 'suggestions']
+      };
+
+      // ============================================================
+      // 5. OFFLINE ENGLISH GRAMMAR & SPELLING ENGINE
+      // ============================================================
+      const EN_TYPOS = {
+        teh: 'the', recieve: 'receive', seperate: 'separate', definately: 'definitely',
+        occured: 'occurred', untill: 'until', becuase: 'because', freind: 'friend',
+        goverment: 'government', enviroment: 'environment', langauge: 'language',
+        keybaord: 'keyboard', offlien: 'offline', grammer: 'grammar', writting: 'writing',
+        tommorow: 'tomorrow', thier: 'their', wich: 'which', beleive: 'believe',
+        accomodate: 'accommodate', adress: 'address', alot: 'a lot', dont: "don't",
+        cant: "can't", wont: "won't", didnt: "didn't", doesnt: "doesn't", isnt: "isn't",
+        arent: "aren't", im: "I'm", ive: "I've", hes: "he's", shes: "she's", thats: "that's"
+      };
+
+      const GRAMMAR_RULES = [
+        { regex: /\b(i)\b/g, replace: 'I', label: 'Capitalize pronoun "I"' },
+        { regex: /\b(I|i)\s+is\b/g, replace: 'I am', label: '"I is" → "I am"' },
+        { regex: /\b(I|i)\s+are\b/g, replace: 'I am', label: '"I are" → "I am"' },
+        { regex: /\b(I|i)\s+has\b/g, replace: 'I have', label: '"I has" → "I have"' },
+        { regex: /\b(I|i)\s+am\s+go\b/gi, replace: 'I am going', label: '"I am go" → "I am going"' },
+        { regex: /\b(he|she|it)\s+go\b/gi, replace: (_, p1) => p1 + ' goes', label: 'Subject-verb: "goes"' },
+        { regex: /\b(he|she|it)\s+have\b/gi, replace: (_, p1) => p1 + ' has', label: 'Subject-verb: "has"' },
+        { regex: /\b(he|she|it)\s+don't\b/gi, replace: (_, p1) => p1 + " doesn't", label: 'Subject-verb: "doesn\'t"' },
+        { regex: /\b(he|she|it)\s+are\b/gi, replace: (_, p1) => p1 + ' is', label: 'Subject-verb: "is"' },
+        { regex: /\b(they|we|you)\s+is\b/gi, replace: (_, p1) => p1 + ' are', label: 'Subject-verb: "are"' },
+        { regex: /\b(they|we|you)\s+was\b/gi, replace: (_, p1) => p1 + ' were', label: 'Subject-verb: "were"' },
+        { regex: /\b(they|we|you)\s+has\b/gi, replace: (_, p1) => p1 + ' have', label: 'Subject-verb: "have"' },
+        { regex: /\ba\s+([aeiou][a-z]+)\b/gi, replace: (m, w) => (/^(uni|use|eur|one)/i.test(w) ? m : 'an ' + w), label: 'Article: use "an" before vowel sound' },
+        { regex: /\ban\s+([bcdfghjklmnpqrstvwxyz][a-z]+)\b/gi, replace: (m, w) => (/^(hour|honest|honor|heir)/i.test(w) ? m : 'a ' + w), label: 'Article: use "a" before consonant' },
+        { regex: /\b([a-zA-Z]+)\s+\1\b/gi, replace: '$1', label: 'Remove duplicate word' },
+        { regex: /  +/g, replace: ' ', label: 'Remove extra spaces' }
+      ];
+
+      function analyzeOfflineGrammar(text) {
+        if (!state.settings.grammar || !text || !/[a-zA-Z]/.test(text)) {
+          return null;
+        }
+        // 1. Check spelling typos first
+        const wordRegex = /\b([a-zA-Z']+)\b/g;
+        let match;
+        while ((match = wordRegex.exec(text)) !== null) {
+          const w = match[1];
+          const lw = w.toLowerCase();
+          if (EN_TYPOS[lw]) {
+            const replacement = EN_TYPOS[lw];
+            const fixed = text.slice(0, match.index) + replacement + text.slice(match.index + w.length);
+            return {
+              message: `বানান সংশোধন: "${w}" → "${replacement}"`,
+              fixedText: fixed
+            };
+          }
+        }
+        // 2. Check grammar rules
+        for (let i = 0; i < GRAMMAR_RULES.length; i++) {
+          const rule = GRAMMAR_RULES[i];
+          const fixed = text.replace(rule.regex, rule.replace);
+          if (fixed !== text) {
+            return {
+              message: `অফলাইন গ্রামার: ${rule.label}`,
+              fixedText: fixed
+            };
+          }
+        }
+        return null;
+      }
+
+      // ============================================================
+      // 6. DOM REFERENCES
+      // ============================================================
+      const editor = document.getElementById('editor');
+      const kbRowsEl = document.getElementById('kbRows');
+      const suggestionsStrip = document.getElementById('suggestionsStrip');
+      const layoutTrigger = document.getElementById('layoutTrigger');
+      const layoutTriggerLabel = document.getElementById('layoutTriggerLabel');
+      const layoutMenu = document.getElementById('layoutMenu');
+      const settingsTrigger = document.getElementById('settingsTrigger');
+      const settingsMenu = document.getElementById('settingsMenu');
+      const statsText = document.getElementById('statsText');
+      const modeHint = document.getElementById('modeHint');
+      const inlineComposePill = document.getElementById('inlineComposePill');
+      const inlineRawText = document.getElementById('inlineRawText');
+      const inlinePreviewText = document.getElementById('inlinePreviewText');
+      const grammarBar = document.getElementById('grammarBar');
+      const grammarMsg = document.getElementById('grammarMsg');
+      const grammarFixBtn = document.getElementById('grammarFixBtn');
+      const physKbToggle = document.getElementById('physKbToggle');
+      const physKbLabel = document.getElementById('physKbLabel');
+      const copyBtn = document.getElementById('copyBtn');
+      const downloadBtn = document.getElementById('downloadBtn');
+      const clearBtn = document.getElementById('clearBtn');
+      const themeToggleItem = document.getElementById('themeToggleItem');
+      const toastEl = document.getElementById('toast');
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+      }
+
+      function toBengaliDigits(num) {
+        return String(num).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[Number(d)]);
+      }
+
+      // ============================================================
+      // 7. TEXT INSERTION & AVRO COMPOSING HELPERS
+      // ============================================================
+      function insertAtCursor(str) {
+        const start = editor.selectionStart ?? editor.value.length;
+        const end = editor.selectionEnd ?? editor.value.length;
+        editor.value = editor.value.slice(0, start) + str + editor.value.slice(end);
+        const pos = start + str.length;
+        editor.selectionStart = pos;
+        editor.selectionEnd = pos;
+        onEditorChanged();
+      }
+
+      function backspaceAtCursor() {
+        if (state.layout === 'avro' && state.avroBuffer.length > 0) {
+          state.avroBuffer = state.avroBuffer.slice(0, -1);
+          updateInlineComposeUI();
+          updateSuggestions();
+          return;
+        }
+        const start = editor.selectionStart ?? editor.value.length;
+        const end = editor.selectionEnd ?? editor.value.length;
+        if (start !== end) {
+          editor.value = editor.value.slice(0, start) + editor.value.slice(end);
+          editor.selectionStart = start;
+          editor.selectionEnd = start;
+        } else if (start > 0) {
+          editor.value = editor.value.slice(0, start - 1) + editor.value.slice(start);
+          editor.selectionStart = start - 1;
+          editor.selectionEnd = start - 1;
+        }
+        onEditorChanged();
+      }
+
+      function commitAvroBuffer(trailingChar) {
+        if (state.avroBuffer.length > 0) {
+          const converted = avroTransliterate(state.avroBuffer);
+          state.avroBuffer = '';
+          updateInlineComposeUI();
+          insertAtCursor(converted + (trailingChar || ''));
+        } else if (trailingChar) {
+          insertAtCursor(trailingChar);
+        }
+      }
+
+      function updateInlineComposeUI() {
+        if (state.layout === 'avro' && state.avroBuffer.length > 0) {
+          inlineRawText.textContent = state.avroBuffer;
+          inlinePreviewText.textContent = avroTransliterate(state.avroBuffer);
+          inlineComposePill.classList.add('visible');
+        } else {
+          inlineComposePill.classList.remove('visible');
+        }
+      }
+
+      function handleCharacterInput(ch) {
+        if (state.layout === 'avro' && !state.symbolLayer && /^[a-zA-Z]$/.test(ch)) {
+          if (state.settings.inlineComposing) {
+            state.avroBuffer += ch;
+            updateInlineComposeUI();
+            updateSuggestions();
+          } else {
+            insertAtCursor(avroTransliterate(ch));
+          }
+        } else {
+          if (state.avroBuffer.length > 0) commitAvroBuffer('');
+          insertAtCursor(ch);
+        }
+      }
+
+      function applySuggestion(word) {
+        if (state.layout === 'avro' && state.avroBuffer.length > 0) {
+          state.avroBuffer = '';
+          updateInlineComposeUI();
+          insertAtCursor(word + ' ');
+          return;
+        }
+        const pos = editor.selectionStart ?? editor.value.length;
+        const before = editor.value.slice(0, pos);
+        const after = editor.value.slice(pos);
+        const match = before.match(/([^\s]+)$/);
+        if (match && !before.endsWith(' ')) {
+          const replaced = before.slice(0, before.length - match[1].length) + word + ' ';
+          editor.value = replaced + after;
+          editor.selectionStart = replaced.length;
+          editor.selectionEnd = replaced.length;
+        } else {
+          insertAtCursor(word + ' ');
+          return;
+        }
+        onEditorChanged();
+      }
+
+      // ============================================================
+      // 8. SUGGESTIONS & STATS & GRAMMAR UPDATE
+      // ============================================================
+      function updateSuggestions() {
+        suggestionsStrip.classList.toggle('hidden', !state.settings.suggestions);
+        if (!state.settings.suggestions) return;
+
+        let list = [];
+        const isEn = state.layout === 'english';
+
+        if (state.layout === 'avro' && state.avroBuffer.length > 0) {
+          const rawLower = state.avroBuffer.toLowerCase();
+          const primary = avroTransliterate(state.avroBuffer);
+          list.push(primary);
+          if (state.settings.phoneticDict) {
+            if (PHONETIC_DICT[rawLower]) {
+              PHONETIC_DICT[rawLower].forEach(w => { if (!list.includes(w)) list.push(w); });
+            }
+            Object.keys(PHONETIC_DICT).forEach(k => {
+              if (k.startsWith(rawLower) && k !== rawLower) {
+                PHONETIC_DICT[k].forEach(w => { if (!list.includes(w) && list.length < 7) list.push(w); });
+              }
+            });
+          }
+        } else {
+          const pos = editor.selectionStart ?? editor.value.length;
+          const before = editor.value.slice(0, pos);
+          const endedWithSpace = before.length === 0 || /\s$/.test(before);
+          const tokens = before.trim().split(/\s+/).filter(Boolean);
+
+          if (endedWithSpace) {
+            const lastWord = tokens[tokens.length - 1] || '';
+            if (isEn) {
+              list = (EN_BIGRAMS[lastWord.toLowerCase()] || ['I', 'The', 'Hello', 'Thank', 'Offline', 'This']).slice(0, 6);
+            } else {
+              list = (BN_BIGRAMS[lastWord] || ['আমি', 'বাংলা', 'ভালো', 'কেমন', 'ধন্যবাদ', 'বাংলাদেশ']).slice(0, 6);
+            }
+          } else {
+            const currentToken = tokens[tokens.length - 1] || '';
+            if (isEn) {
+              const lc = currentToken.toLowerCase();
+              list = EN_WORDS.filter(w => w.toLowerCase().startsWith(lc) && w.toLowerCase() !== lc).slice(0, 6);
+              if (EN_TYPOS[lc] && !list.includes(EN_TYPOS[lc])) list.unshift(EN_TYPOS[lc]);
+            } else {
+              list = BN_WORDS.filter(w => w.startsWith(currentToken) && w !== currentToken).slice(0, 6);
+            }
+          }
+        }
+
+        suggestionsStrip.innerHTML = '';
+        list.slice(0, 6).forEach((word, idx) => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'suggestion-chip' + (idx === 0 && state.avroBuffer ? ' primary-chip' : '');
+          chip.textContent = word;
+          chip.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            applySuggestion(word);
+          });
+          suggestionsStrip.appendChild(chip);
+        });
+      }
+
+      function onEditorChanged() {
+        const text = editor.value;
+        const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+        statsText.textContent = `শব্দ: ${toBengaliDigits(words)} • অক্ষর: ${toBengaliDigits(text.length)}`;
+        updateSuggestions();
+
+        const grammarResult = analyzeOfflineGrammar(text);
+        state.activeGrammarFix = grammarResult;
+        if (grammarResult) {
+          grammarMsg.textContent = grammarResult.message;
+          grammarBar.classList.add('visible');
+        } else {
+          grammarBar.classList.remove('visible');
+        }
+      }
+
+      // ============================================================
+      // 9. RENDER VIRTUAL KEYBOARD
+      // ============================================================
+      function createKeyBtn(cfg) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'key-btn' + (cfg.cls ? ' ' + cfg.cls : '');
+        if (cfg.phys) btn.dataset.phys = cfg.phys;
+
+        if (cfg.sub) {
+          const subSpan = document.createElement('span');
+          subSpan.className = 'key-sub';
+          subSpan.textContent = cfg.sub;
+          btn.appendChild(subSpan);
+        }
+
+        const mainSpan = document.createElement('span');
+        mainSpan.className = 'key-main';
+        if (cfg.svg) {
+          mainSpan.innerHTML = cfg.svg;
+        } else {
+          mainSpan.textContent = cfg.main;
+        }
+        btn.appendChild(mainSpan);
+
+        if (cfg.phys && state.layout !== 'english' && state.layout !== 'avro' && !state.symbolLayer) {
+          const physSpan = document.createElement('span');
+          physSpan.className = 'key-phys';
+          physSpan.textContent = cfg.phys.toUpperCase();
+          btn.appendChild(physSpan);
+        }
+
+        btn.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          cfg.onPress();
+        });
+        return btn;
+      }
+
+      function renderKeyboard() {
+        const activeLayout = LAYOUTS[state.layout];
+        kbRowsEl.innerHTML = '';
+
+        // 1. Number Row
+        const numRow = document.createElement('div');
+        numRow.className = 'kb-row number-row' + (state.settings.numberRow ? '' : ' hidden');
+        activeLayout.numbers.forEach(([norm, sh, phys]) => {
+          const main = state.shift ? sh : norm;
+          const sub = state.shift ? norm : sh;
+          numRow.appendChild(createKeyBtn({
+            main,
+            sub,
+            phys,
+            onPress: () => {
+              handleCharacterInput(main);
+              if (state.shift) {
+                state.shift = false;
+                renderKeyboard();
+              }
+            }
+          }));
+        });
+        kbRowsEl.appendChild(numRow);
+
+        // 2. Character or Symbol Rows
+        const rowsData = state.symbolLayer
+          ? SYMBOL_LAYERS[activeLayout.lang]
+          : activeLayout.rows;
+
+        rowsData.forEach((rowKeys, rowIdx) => {
+          const rowEl = document.createElement('div');
+          rowEl.className = 'kb-row';
+
+          // Row 3 starts with Shift key
+          if (rowIdx === 2) {
+            rowEl.appendChild(createKeyBtn({
+              cls: 'fn-key wide-15' + (state.shift ? ' shift-active' : ''),
+              svg: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 9h-5v9H9v-9H4l8-9z"/></svg>',
+              onPress: () => {
+                state.shift = !state.shift;
+                renderKeyboard();
+              }
+            }));
+          }
+
+          rowKeys.forEach(([norm, sh, phys]) => {
+            const main = state.shift ? sh : norm;
+            const sub = state.shift ? norm : sh;
+            rowEl.appendChild(createKeyBtn({
+              main,
+              sub: (state.layout === 'english' || state.layout === 'avro') && !state.symbolLayer ? '' : sub,
+              phys,
+              onPress: () => {
+                handleCharacterInput(main);
+                if (state.shift) {
+                  state.shift = false;
+                  renderKeyboard();
+                }
+              }
+            }));
+          });
+
+          // Row 3 ends with Backspace key
+          if (rowIdx === 2) {
+            rowEl.appendChild(createKeyBtn({
+              cls: 'fn-key wide-15',
+              svg: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>',
+              onPress: () => backspaceAtCursor()
+            }));
+          }
+
+          kbRowsEl.appendChild(rowEl);
+        });
+
+        // 3. Bottom Control Row
+        const bottomRow = document.createElement('div');
+        bottomRow.className = 'kb-row';
+
+        // Symbols / Letters toggle
+        bottomRow.appendChild(createKeyBtn({
+          cls: 'fn-key wide-15',
+          main: state.symbolLayer ? (activeLayout.lang === 'bn' ? 'কখগ' : 'ABC') : (activeLayout.lang === 'bn' ? '?১২৩' : '?123'),
+          onPress: () => {
+            if (state.avroBuffer) commitAvroBuffer('');
+            state.symbolLayer = !state.symbolLayer;
+            state.shift = false;
+            renderKeyboard();
+          }
+        }));
+
+        // Quick Language Switch (Globe)
+        bottomRow.appendChild(createKeyBtn({
+          cls: 'fn-key',
+          svg: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+          onPress: () => {
+            const nextIdx = (LAYOUT_ORDER.indexOf(state.layout) + 1) % LAYOUT_ORDER.length;
+            setLayout(LAYOUT_ORDER[nextIdx]);
+          }
+        }));
+
+        // Spacebar
+        bottomRow.appendChild(createKeyBtn({
+          cls: 'space-key',
+          main: LAYOUT_NAMES[state.layout],
+          onPress: () => commitAvroBuffer(' ')
+        }));
+
+        // Dari / Period
+        const punct = activeLayout.lang === 'bn' ? '।' : '.';
+        bottomRow.appendChild(createKeyBtn({
+          cls: 'fn-key',
+          main: punct,
+          sub: ',',
+          onPress: () => commitAvroBuffer(state.shift ? ',' : punct)
+        }));
+
+        // Enter
+        bottomRow.appendChild(createKeyBtn({
+          cls: 'accent-key wide-15',
+          svg: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 10 4 15 9 20"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/></svg>',
+          onPress: () => commitAvroBuffer('\n')
+        }));
+
+        kbRowsEl.appendChild(bottomRow);
+      }
+
+      // ============================================================
+      // 10. LAYOUT & SETTINGS ACTIONS
+      // ============================================================
+      function setLayout(layoutKey) {
+        if (state.avroBuffer) commitAvroBuffer('');
+        state.layout = layoutKey;
+        state.symbolLayer = false;
+        state.shift = false;
+        layoutTriggerLabel.textContent = LAYOUT_NAMES[layoutKey];
+        modeHint.textContent = `লেআউট: ${LAYOUT_NAMES[layoutKey]}`;
+        document.querySelectorAll('[data-layout-check]').forEach(el => {
+          el.textContent = el.dataset.layoutCheck === layoutKey ? '✓' : '';
+        });
+        closeMenus();
+        renderKeyboard();
+        updateSuggestions();
+      }
+
+      function applyHeight(dp) {
+        state.height = dp;
+        document.documentElement.style.setProperty('--kb-height', dp === 330 ? '285px' : '345px');
+        document.querySelectorAll('[data-height-check]').forEach(el => {
+          el.textContent = Number(el.dataset.heightCheck) === dp ? '✓' : '';
+        });
+      }
+
+      function toggleTheme() {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', state.theme);
+        showToast(state.theme === 'dark' ? 'ডার্ক থিম চালু' : 'লাইট থিম চালু');
+      }
+
+      function closeMenus() {
+        layoutMenu.classList.remove('open');
+        settingsMenu.classList.remove('open');
+        layoutTrigger.setAttribute('aria-expanded', 'false');
+        settingsTrigger.setAttribute('aria-expanded', 'false');
+      }
+
+      // ============================================================
+      // 11. DESKTOP PHYSICAL KEYBOARD MAPPING
+      // ============================================================
+      function flashKey(physKey) {
+        const el = kbRowsEl.querySelector(`.key-btn[data-phys="${physKey}"]`);
+        if (!el) return;
+        el.classList.add('pressed');
+        setTimeout(() => el.classList.remove('pressed'), 120);
+      }
+
+      function findMappedChar(physKeyLower, isShift) {
+        const activeLayout = LAYOUTS[state.layout];
+        // Check number row
+        for (let i = 0; i < activeLayout.numbers.length; i++) {
+          const [norm, sh, phys] = activeLayout.numbers[i];
+          if (phys === physKeyLower) return isShift ? sh : norm;
+        }
+        // Check letter rows
+        for (let r = 0; r < activeLayout.rows.length; r++) {
+          for (let c = 0; c < activeLayout.rows[r].length; c++) {
+            const [norm, sh, phys] = activeLayout.rows[r][c];
+            if (phys === physKeyLower) return isShift ? sh : norm;
+          }
+        }
+        return null;
+      }
+
+      editor.addEventListener('keydown', (e) => {
+        if (!state.physicalKeyboardEnabled) return;
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+        if (e.key === 'Shift') {
+          if (!state.shift) {
+            state.shift = true;
+            renderKeyboard();
+          }
+          return;
+        }
+
+        if (e.key === 'Backspace') {
+          if (state.layout === 'avro' && state.avroBuffer.length > 0) {
+            e.preventDefault();
+            backspaceAtCursor();
+          }
+          return;
+        }
+
+        if (e.key === ' ') {
+          if (state.layout === 'avro' && state.avroBuffer.length > 0) {
+            e.preventDefault();
+            commitAvroBuffer(' ');
+          }
+          return;
+        }
+
+        if (e.key === 'Enter') {
+          if (state.layout === 'avro' && state.avroBuffer.length > 0) {
+            e.preventDefault();
+            commitAvroBuffer('\n');
+          }
+          return;
+        }
+
+        if (e.key.length === 1) {
+          const lower = e.key.toLowerCase();
+          // Let English mode type natively while still flashing virtual keys
+          if (state.layout === 'english') {
+            flashKey(lower);
+            return;
+          }
+          // Avro Phonetic physical typing
+          if (state.layout === 'avro') {
+            if (/^[a-zA-Z]$/.test(e.key)) {
+              e.preventDefault();
+              flashKey(lower);
+              handleCharacterInput(e.key);
+              return;
+            }
+            if (e.key === '.') {
+              e.preventDefault();
+              commitAvroBuffer('।');
+              return;
+            }
+            if (/^[0-9]$/.test(e.key)) {
+              e.preventDefault();
+              flashKey(e.key);
+              commitAvroBuffer('০১২৩৪৫৬৭৮৯'[Number(e.key)]);
+              return;
+            }
+            return;
+          }
+
+          // Fixed Bengali layouts (Jatiya / Classic 99 / Bijoy Modern / UniBijoy)
+          const mapped = findMappedChar(lower, e.shiftKey);
+          if (mapped) {
+            e.preventDefault();
+            flashKey(lower);
+            insertAtCursor(mapped);
+          }
+        }
+      });
+
+      editor.addEventListener('keyup', (e) => {
+        if (e.key === 'Shift' && state.shift) {
+          state.shift = false;
+          renderKeyboard();
+        }
+      });
+
+      editor.addEventListener('input', () => {
+        onEditorChanged();
+      });
+
+      // ============================================================
+      // 12. EVENT LISTENERS
+      // ============================================================
+      layoutTrigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = layoutMenu.classList.contains('open');
+        closeMenus();
+        if (!isOpen) {
+          layoutMenu.classList.add('open');
+          layoutTrigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+
+      settingsTrigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = settingsMenu.classList.contains('open');
+        closeMenus();
+        if (!isOpen) {
+          settingsMenu.classList.add('open');
+          settingsTrigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!layoutMenu.contains(e.target) && !settingsMenu.contains(e.target)) {
+          closeMenus();
+        }
+      });
+
+      layoutMenu.querySelectorAll('[data-layout]').forEach(btn => {
+        btn.addEventListener('click', () => setLayout(btn.dataset.layout));
+      });
+
+      settingsMenu.querySelectorAll('[data-setting]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.setting;
+          state.settings[key] = !state.settings[key];
+          const chk = settingsMenu.querySelector(`[data-setting-check="${key}"]`);
+          if (chk) chk.textContent = state.settings[key] ? '✓' : '';
+          if (key === 'numberRow') renderKeyboard();
+          if (key === 'suggestions' || key === 'phoneticDict') updateSuggestions();
+          if (key === 'grammar') onEditorChanged();
+          if (key === 'inlineComposing' && !state.settings.inlineComposing && state.avroBuffer) {
+            commitAvroBuffer('');
+          }
+        });
+      });
+
+      settingsMenu.querySelectorAll('[data-height]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyHeight(Number(btn.dataset.height));
+          closeMenus();
+        });
+      });
+
+      themeToggleItem.addEventListener('click', () => {
+        toggleTheme();
+        closeMenus();
+      });
+
+      grammarFixBtn.addEventListener('click', () => {
+        if (!state.activeGrammarFix) return;
+        editor.value = state.activeGrammarFix.fixedText;
+        onEditorChanged();
+        showToast('গ্রামার সংশোধন করা হয়েছে');
+      });
+
+      physKbToggle.addEventListener('click', () => {
+        state.physicalKeyboardEnabled = !state.physicalKeyboardEnabled;
+        physKbToggle.classList.toggle('active-pill', state.physicalKeyboardEnabled);
+        physKbLabel.textContent = state.physicalKeyboardEnabled ? 'ডেস্কটপ কী: চালু' : 'ডেস্কটপ কী: বন্ধ';
+        showToast(state.physicalKeyboardEnabled ? 'ফিজিক্যাল কী-বোর্ড ম্যাপিং চালু' : 'ফিজিক্যাল কী-বোর্ড ম্যাপিং বন্ধ');
+      });
+
+      copyBtn.addEventListener('click', () => {
+        if (state.avroBuffer) commitAvroBuffer('');
+        const text = editor.value;
+        if (!text) {
+          showToast('কপি করার মতো কোনো লেখা নেই');
+          return;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast('লেখা কপি করা হয়েছে');
+          }).catch(() => {
+            editor.select();
+            document.execCommand('copy');
+            showToast('লেখা কপি করা হয়েছে');
+          });
+        } else {
+          editor.select();
+          document.execCommand('copy');
+          showToast('লেখা কপি করা হয়েছে');
+        }
+      });
+
+      downloadBtn.addEventListener('click', () => {
+        if (state.avroBuffer) commitAvroBuffer('');
+        const text = editor.value;
+        if (!text) {
+          showToast('ডাউনলোড করার মতো কোনো লেখা নেই');
+          return;
+        }
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'bangla-note.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('.txt ফাইল ডাউনলোড হয়েছে');
+      });
+
+      clearBtn.addEventListener('click', () => {
+        state.avroBuffer = '';
+        editor.value = '';
+        updateInlineComposeUI();
+        onEditorChanged();
+        showToast('সব লেখা মুছে ফেলা হয়েছে');
+      });
+
+      // ============================================================
+      // 13. INITIALIZE
+      // ============================================================
+      applyHeight(370);
+      renderKeyboard();
+      onEditorChanged();
+    })();
+  </script>
+</body>
+</html>

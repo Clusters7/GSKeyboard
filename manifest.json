@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "বাংলা ও ইংরেজি অফলাইন কী-বোর্ড — GS TECH BD",
+  "short_name": "GS Keyboard",
+  "description": "১০০% অফলাইন বাংলা ও ইংরেজি কী-বোর্ড — Developed and Powered by GS TECH BD",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1412",
+  "theme_color": "#062118",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

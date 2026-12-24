@@ -688,6 +688,13 @@
       }
     }
   </style>
+  <meta name="theme-color" content="#062118" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GS TECH BD কী-বোর্ড" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
 </head>
 <body>
   <div class="app-shell">
@@ -710,6 +717,10 @@
       </div>
 
       <div class="header-actions">
+                <button type="button" id="installPwaBtn" class="btn-action active-pill" style="display:none;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          অ্যাপ ইন্সটল
+        </button>
         <button type="button" id="physKbToggle" class="btn-action active-pill" title="ডেস্কটপ ফিজিক্যাল কী-বোর্ড ম্যাপিং">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>
           <span id="physKbLabel">ডেস্কটপ কী: চালু</span>
@@ -2083,6 +2094,36 @@
       applyHeight(370);
       renderKeyboard();
       onEditorChanged();
+    })();
+  </script>
+
+  <script>
+    (function () {
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+        });
+      }
+      var deferredPrompt = null;
+      var installBtn = document.getElementById('installPwaBtn');
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (installBtn) installBtn.style.display = 'inline-flex';
+      });
+      if (installBtn) {
+        installBtn.addEventListener('click', function () {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then(function () {
+            deferredPrompt = null;
+            installBtn.style.display = 'none';
+          });
+        });
+      }
+      window.addEventListener('appinstalled', function () {
+        if (installBtn) installBtn.style.display = 'none';
+      });
     })();
   </script>
 </body>
